@@ -2,7 +2,7 @@
 
 Panel de monitoreo de diabetes tipo 1. Muestra el tiempo en rango, el perfil de cada hora (AGP), un mapa de 30 días, patrones que se repiten y un recorrido por cualquier día, lectura por lectura.
 
-**Demo:** https://diabetes-care-forkode.vercel.app
+**Demo:** https://diabetescare-forkode.vercel.app
 
 La demo abre con 30 días de un paciente ficticio, así que no hace falta subir nada. Quien tenga un reporte AGP del sensor Linx puede analizarlo con "Analizar mi reporte PDF". El PDF se lee en el navegador con PDF.js y no se envía a ningún servidor.
 
