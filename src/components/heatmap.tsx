@@ -56,7 +56,7 @@ export function Heatmap({ days, hourly, highlight, onOpenDay }: Props) {
       <div className="flex gap-2">
         <div className="min-w-0 flex-1 overflow-x-auto">
           <div className="min-w-[520px]">
-            <div className="mb-1 grid grid-cols-[64px_repeat(24,minmax(0,1fr))] gap-[3px] text-[10px] text-muted">
+            <div className="mb-1 grid grid-cols-[78px_repeat(24,minmax(0,1fr))] gap-[3px] text-[10px] text-muted">
               <span />
               {Array.from({ length: 24 }, (_, h) => (
                 <span key={h} className="text-center tabular">
@@ -69,7 +69,7 @@ export function Heatmap({ days, hourly, highlight, onOpenDay }: Props) {
                 <div
                   key={days[d].date}
                   data-row={d}
-                  className={`grid grid-cols-[64px_repeat(24,minmax(0,1fr))] items-center gap-[3px] rounded-md transition-shadow ${
+                  className={`grid grid-cols-[78px_repeat(24,minmax(0,1fr))] items-center gap-[3px] rounded-md transition-shadow ${
                     hl.has(d) ? "ring-2 ring-fg ring-offset-2 ring-offset-surface" : highlight.length ? "opacity-45" : ""
                   }`}
                 >
@@ -88,7 +88,7 @@ export function Heatmap({ days, hourly, highlight, onOpenDay }: Props) {
                       data-cell
                       onPointerEnter={() => setTip({ d, h })}
                       onClick={() => onOpenDay(d, h * 60)}
-                      className="aspect-square cursor-pointer rounded-[3px] hover:outline-2 hover:outline-fg"
+                      className="h-4 cursor-pointer rounded-[3px] sm:h-5 hover:outline-2 hover:outline-fg"
                       style={{ background: RANGE_INFO[rangeOf(v)].color, opacity: 1 }}
                       title={`${dowName(days[d].dow)} ${shortDate(days[d].date)}, ${h}:00: ${v} mg/dL`}
                     />

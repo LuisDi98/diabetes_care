@@ -125,7 +125,7 @@ export function AgpChart({ agp }: { agp: AgpPoint[] }) {
           width={W - PAD.l - PAD.r}
           height={y(RANGES.low) - y(RANGES.high)}
           fill="var(--color-in-range)"
-          opacity="0.08"
+          fillOpacity={0.1}
           style={{ transformBox: "fill-box", transformOrigin: "center" }}
         />
         {ticks.map((v) => (

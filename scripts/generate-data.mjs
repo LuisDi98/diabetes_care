@@ -60,7 +60,8 @@ for (let d = 0; d < DAYS; d++) {
     if (snack) g += meal(t, snack, 45);
     drift = drift * 0.97 + gauss() * 3.2;
     g += drift + gauss() * 3;
-    values.push(Math.round(Math.min(380, Math.max(40, g))));
+    const soft = g < 65 ? 65 - (65 - g) * 0.55 : g; // las bajas se frenan como en un sensor real
+    values.push(Math.round(Math.min(380, Math.max(40, soft))));
   }
   days.push({ date: date.toISOString().slice(0, 10), dow, values });
 }

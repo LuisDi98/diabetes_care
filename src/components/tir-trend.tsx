@@ -29,9 +29,7 @@ export function TirTrend({ days, highlight, onOpenDay }: { days: DayStat[]; high
   return (
     <div ref={box}>
       <div className="relative h-44 sm:h-52">
-        <div className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-fg/60" style={{ bottom: "70%" }}>
-          <span className="absolute -top-5 right-0 rounded bg-surface px-1 text-xs font-semibold">Meta 70 %</span>
-        </div>
+        <div className="pointer-events-none absolute inset-x-0 z-10 border-t-2 border-dashed border-fg/70" style={{ bottom: "70%" }} />
         <div ref={bars} className="absolute inset-0 flex items-end gap-[3px]">
           {days.map((d, i) => {
             const weekend = d.dow === 0 || d.dow === 6;
@@ -59,6 +57,7 @@ export function TirTrend({ days, highlight, onOpenDay }: { days: DayStat[]; high
         <span>{shortDate(days[days.length - 1].date)}</span>
       </div>
       <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+        <li className="flex items-center gap-1.5"><span className="w-4 border-t-2 border-dashed border-fg/70" />Meta: 70 % en rango</li>
         <li className="flex items-center gap-1.5"><span className="size-3 rounded-sm" style={{ background: RANGE_INFO.inRange.color }} />70 % o más</li>
         <li className="flex items-center gap-1.5"><span className="size-3 rounded-sm" style={{ background: RANGE_INFO.high.color }} />50 a 69 %</li>
         <li className="flex items-center gap-1.5"><span className="size-3 rounded-sm" style={{ background: RANGE_INFO.veryLow.color }} />Menos de 50 %</li>
