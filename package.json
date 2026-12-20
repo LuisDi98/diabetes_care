@@ -1,0 +1,27 @@
+{
+  "name": "diabetes-care",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Diabetes Care: panel de monitoreo de diabetes tipo 1. La demo abre con 30 días de datos de un paciente ficticio y puede analizar un reporte AGP en PDF en el navegador.",
+  "scripts": {
+    "dev": "next dev",
+    "data": "node scripts/generate-data.mjs",
+    "build": "next build",
+    "start": "npx serve out"
+  },
+  "dependencies": {
+    "animejs": "^5.1.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5"
+  },
+  "license": "Apache-2.0"
+}
