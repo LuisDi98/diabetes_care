@@ -1,6 +1,6 @@
 "use client";
 
-import { animate } from "animejs";
+import { animate, type JSAnimation } from "animejs";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { RANGES, clock, type AgpPoint } from "@/lib/glucose";
 import { useInView } from "@/lib/use-in-view";
@@ -73,7 +73,7 @@ export function AgpChart({ agp }: { agp: AgpPoint[] }) {
       i.setAttribute("d", band(agp, "p25", "p75", 1));
       return;
     }
-    const anims = [];
+    const anims: JSAnimation[] = [];
     if (target.current) anims.push(animate(target.current, { opacity: [0, 1], scaleY: [0.6, 1], duration: 600, ease: "out(3)" }));
     const len = m.getTotalLength();
     m.style.strokeDasharray = `${len}`;
